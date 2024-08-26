@@ -36,6 +36,19 @@ ls.load({
 })
 ```
 
-> [!NOTE]
->
-> This may be more involved if using Nix, as the `packpath` is different for each plugin.
+This may be more involved if using Nix, as the `packpath` is different for each plugin.
+You could use a function like the following to find a plugin's install directory: 
+
+```lua
+local function trigger_load_with_after(plugin_name)
+  for _, dir in ipairs(vim.opt.packpath:get()) do
+    local glob = vim.fs.joinpath("pack", "*", "opt", plugin_name)
+    local plugin_dirs = vim.fn.globpath(path, glob, nil, true, true)
+    if not vim.tbl_isempy(plugin_dirs) then
+      lz.trigger_load(plugin_name)
+      require("rtp_nvim").source_after_plugin_dir(plugin_dirs[1])
+      return
+    end
+  end
+end
+```
