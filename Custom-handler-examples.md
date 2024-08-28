@@ -43,10 +43,6 @@ This is adapted from [#25](https://github.com/nvim-neorocks/lz.n/discussions/25)
 ---@type lz.n.handler.State
 local state = require("lz.n.handler.state").new()
 
---- Some handlers manage plugin state by key.
---- This one doesn't so we pass a constant key to the state manager.
-local STATE_KEY = "lz.n.Handler.pending"
-
 ---@type lz.n.Handler
 local M = {
     spec_field = "on_require",
@@ -55,7 +51,7 @@ local M = {
         if not plugin.on_require then
             return
         end
-        state.insert(STATE_KEY, plugin)
+        state.insert(plugin)
     end,
     del = state.del,
     lookup = state.lookup_plugin,
@@ -69,7 +65,7 @@ local trigger_load = require("lz.n").trigger_load
 local function call(mod_path)
     local triggered_load = false
     ---@param plugin lz.n.ReqPlugin
-    state.each_pending(STATE_KEY, function(plugin)
+    state.each_pending(function(plugin)
         local on_req = plugin.on_require
         ---@type string[]
         local mod_paths = {}
