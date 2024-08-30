@@ -119,7 +119,7 @@ This custom handler will allow you to mark a spec as a "dep_of" another one.
 
 It will load the spec after the before hook and before the load hook of any of the named plugins.
 
-If any of the plugins marked as `require`ing this spec have already been loaded, it will instead be loaded immediately.
+If any of the plugins marked as depending on this spec have already been loaded, it will instead be loaded immediately.
 
 For the reasons [here](https://github.com/nvim-neorocks/lz.n?tab=readme-ov-file#plugin-dependencies) this is RARELY necessary.
 
