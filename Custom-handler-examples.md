@@ -178,6 +178,7 @@ function M.add(plugin)
     else
         return
     end
+
     for _, name in ipairs(needed_by) do
         if called[name] == true then
             trigger_load(plugin)
