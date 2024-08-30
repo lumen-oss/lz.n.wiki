@@ -112,3 +112,99 @@ require("lz.n").load({
     on_require = {"plenary"}
 })
 ```
+
+### Dependency handler
+
+This custom handler will allow you to mark a spec as a "dep_of" another one.
+
+It will load the spec after the before hook and before the load hook of any of the named plugins.
+
+For the reasons [here](https://github.com/nvim-neorocks/lz.n?tab=readme-ov-file#plugin-dependencies) this is RARELY necessary.
+
+But when it is, this is very nice!
+
+Useage: 
+
+If you put the below handler in lua/handlers/dep_of.lua in your config.
+
+At the start of your config run:
+
+`require('lze').register_handler(require("handlers.dep_of"))`
+
+In a spec:
+
+```lua
+  {
+    -- If using nix it would be called "luasnip" instead of "LuaSnip"
+    "LuaSnip",
+    -- marking luasnip as a dep_of nvim-cmp, so that it is always available when nvim-cmp is loaded.
+    dep_of = { "nvim-cmp" },
+    after = function (plugin)
+      local luasnip = require 'luasnip'
+      require('luasnip.loaders.from_vscode').lazy_load()
+      luasnip.config.setup {}
+      vim.keymap.set({ "i", "s" }, "<M-n>", function()
+          if ls.choice_active() then
+              ls.change_choice(1)
+          end
+      end)
+    end,
+  },
+```
+
+The handler!
+
+```lua
+local trigger_load = require("lz.n").trigger_load
+local states = require("lz.n.handler.state").new()
+---@type table<string, true>
+local called = {}
+
+---@type lz.n.Handler
+---@diagnostic disable-next-line: missing-fields
+local M = {
+    spec_field = "dep_of",
+    lookup = states.lookup_plugin
+}
+
+---@param plugin lz.n.Plugin
+function M.add(plugin)
+    local dep_of = plugin.dep_of
+
+    ---@type string[]
+    local needed_by = {}
+    if type(dep_of) == "table" then
+        ---@cast dep_of string[]
+        needed_by = dep_of
+    elseif type(dep_of) == "string" then
+        needed_by = { dep_of }
+    else
+        return
+    end
+    for _, name in ipairs(needed_by) do
+        if called[name] == true then
+            trigger_load(plugin)
+            return
+        end
+    end
+    for _, name in ipairs(needed_by) do
+        states.insert(name, plugin)
+    end
+end
+
+---@param pname string
+function M.del(pname)
+    states.del(pname)
+    called[pname] = true
+    if states.has_pending_plugins(pname) then
+        states.each_pending(pname,
+            function (p)
+                states.del(p.name)
+                trigger_load(p)
+            end
+        )
+    end
+end
+
+return M
+```
