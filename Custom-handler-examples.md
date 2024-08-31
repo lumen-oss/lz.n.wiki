@@ -115,11 +115,11 @@ require("lz.n").load({
 
 ### Dependency handler
 
-This custom handler will allow you to mark a spec as a "dep_of" another one.
+This custom handler will allow you to mark a spec to "load_before" another one.
 
 It will load the spec after the before hook and before the load hook of any of the named plugins.
 
-If any of the plugins marked as depending on this spec have already been loaded, it will instead be loaded immediately.
+If any of the plugins listed to "load_before" on this spec have already been loaded, it will instead be loaded immediately.
 
 For the reasons [here](https://github.com/nvim-neorocks/lz.n?tab=readme-ov-file#plugin-dependencies) this is RARELY necessary.
 
@@ -127,11 +127,11 @@ But when it is, this is very nice!
 
 Usage: 
 
-If you put the below handler in lua/handlers/dep_of.lua in your config.
+If you put the below handler in lua/handlers/load_before.lua in your config.
 
 At the start of your config run:
 
-`require('lz.n').register_handler(require("handlers.dep_of"))`
+`require('lz.n').register_handler(require("handlers.load_before"))`
 
 In a spec:
 
@@ -140,7 +140,7 @@ In a spec:
     -- If using nix it would be called "luasnip" instead of "LuaSnip"
     "LuaSnip",
     -- marking luasnip as a dep_of nvim-cmp, so that it is always available when nvim-cmp is loaded.
-    dep_of = { "nvim-cmp" },
+    load_before = { "nvim-cmp" },
     after = function (plugin)
       local luasnip = require 'luasnip'
       require('luasnip.loaders.from_vscode').lazy_load()
@@ -160,13 +160,13 @@ local called = {}
 ---@type lz.n.Handler
 ---@diagnostic disable-next-line: missing-fields
 local M = {
-    spec_field = "dep_of",
+    spec_field = "load_before",
     lookup = states.lookup_plugin
 }
 
 ---@param plugin lz.n.Plugin
 function M.add(plugin)
-    local dep_of = plugin.dep_of
+    local dep_of = plugin.load_before
 
     ---@type string[]
     local needed_by = {}
