@@ -125,13 +125,13 @@ For the reasons [here](https://github.com/nvim-neorocks/lz.n?tab=readme-ov-file#
 
 But when it is, this is very nice!
 
-Useage: 
+Usage: 
 
 If you put the below handler in lua/handlers/dep_of.lua in your config.
 
 At the start of your config run:
 
-`require('lze').register_handler(require("handlers.dep_of"))`
+`require('lz.n').register_handler(require("handlers.dep_of"))`
 
 In a spec:
 
@@ -149,7 +149,7 @@ In a spec:
   },
 ```
 
-The handler!
+The handler:
 
 ```lua
 local trigger_load = require("lz.n").trigger_load
