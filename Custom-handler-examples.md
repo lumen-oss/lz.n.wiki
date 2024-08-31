@@ -139,7 +139,7 @@ In a spec:
   {
     -- If using nix it would be called "luasnip" instead of "LuaSnip"
     "LuaSnip",
-    -- marking luasnip as a dep_of nvim-cmp, so that it is always available when nvim-cmp is loaded.
+    -- marking luasnip to "load_before" nvim-cmp, so that it is always available when nvim-cmp is loaded.
     load_before = { "nvim-cmp" },
     after = function (plugin)
       local luasnip = require 'luasnip'
