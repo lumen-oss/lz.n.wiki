@@ -24,10 +24,10 @@ local function trigger_load_with_after(plugin_name)
   require("rtp_nvim").source_after_plugin_dir(plugin_dir)
 end
 
-ls.load({
+lz.load({
   "nvim-cmp",
   event = "InsertEnter",
-  before = function()
+  after = function()
     local rtp = require("rtp_nvim")
     -- Add the nvim-cmp sources here
     local cmp_source_list = { "<list-of-cmp-sources-names>" }
