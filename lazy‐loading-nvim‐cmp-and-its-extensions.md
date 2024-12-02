@@ -43,8 +43,8 @@ You could use a function like the following to find a plugin's install directory
 local function trigger_load_with_after(plugin_name)
   for _, dir in ipairs(vim.opt.packpath:get()) do
     local glob = vim.fs.joinpath("pack", "*", "opt", plugin_name)
-    local plugin_dirs = vim.fn.globpath(path, glob, nil, true, true)
-    if not vim.tbl_isempy(plugin_dirs) then
+    local plugin_dirs = vim.fn.globpath(dir, glob, nil, true, true)
+    if not vim.tbl_isempty(plugin_dirs) then
       lz.trigger_load(plugin_name)
       require("rtp_nvim").source_after_plugin_dir(plugin_dirs[1])
       return
