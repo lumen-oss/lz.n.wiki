@@ -2,7 +2,7 @@ Unfortunately, nvim-cmp relies on [`:h after-directory`](https://neovim.io/doc/u
 This is not supported by Neovim's `packadd`, and thus does not work with native lazy-loading.
 We are [hoping to fix this issue upstream](https://github.com/hrsh7th/nvim-cmp/issues/2021).
 
-Normally, if you want to lazy-load other plugins before a given plugin with lz.n [something we don't recommend](https://github.com/nvim-neorocks/lz.n?tab=readme-ov-file#plugin-dependencies).
+Normally, if you want to lazy-load other plugins before a given plugin with lz.n ([something we don't recommend](https://github.com/nvim-neorocks/lz.n?tab=readme-ov-file#plugin-dependencies)), you can set `lazy = true` and use `trigger_load` in the `before` or `after` hook.
 If you want to lazy-load nvim-cmp sources, however, you additionally need to source the `after-directory` scripts. Or, alternately, you can register the sources manually by copy/pasting the code in the scripts to your plugin hooks.
 
 Because lz.n follows the UNIX philosophy (do *one* thing well), and because it makes no assumptions about how or where a plugin is installed, it does not provide a function for sourcing `after` directories.
